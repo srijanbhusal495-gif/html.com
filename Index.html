@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TACTICAL LAB // FIFA WORLD CUP 2026 // MATRIX V2</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap');
+        
+        /* Core Reset & Cyberpunk Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --bg-color: #030303;
+            --surface-color: #0b0b0d;
+            --surface-accent: #141417;
+            --primary-neon: #ff0055;
+            --secondary-neon: #00ffaa;
+            --cyber-blue: #00d2ff;
+            body {
+    font-family: 'Inter', sans-serif;
+    /* 7-Color Cyberpunk Mix: Deep Violet, Neon Pink, Purple, Cyber Blue, Emerald, Dark Indigo, and Void Black */
+    background-color: var(--bg-color);
+    background-image: 
+        linear-gradient(135deg, 
+            #120024 0%, 
+            #2b001a 15%, 
+            #ff005515 35%, 
+            #00d2ff10 55%, 
+            #00ffaa10 75%, 
+            #0b0b26 90%, 
+            #030303 100%),
+        linear-gradient(rgba(18, 18, 22, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 18, 22, 0.2) 1px, transparent 1px);
+    background-size: 100% 100%, 20px 20px, 20px 20px;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+}
+            --text-muted: #94949e;
+            --border-color: #222226;
+            --glow-neon: 0 0 15px rgba(255, 0, 85, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(18, 18, 22, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 18, 22, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        .heading-cyber {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.15em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header Layout */
+        header {
+            border-bottom: 2px solid var(--border-color);
+            background-color: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary-neon);
+            text-shadow: var(--glow-neon);
+        }
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        nav a:hover, nav a.active {
+            color: var(--primary-neon);
+            text-shadow: var(--glow-neon);
+        }
+
+        .status-badge {
+            background-color: var(--surface-accent);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 1rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        /* Container Grid Overhaul */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 1.5rem;
+        }
+        
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+        }
+        @media (min-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1.4fr 0.6fr;
+            }
+        }
+
+        /* Game Simulator Panel */
+        .game-panel {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-header {
+            background-color: #000;
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-status {
+            display: flex;
+            align-items: center;
+            gap: 0.6fr;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--cyber-blue);
+        }
+        .led-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--secondary-neon);
+            box-shadow: 0 0 8px var(--secondary-neon);
+        }
+        .stage-badge {
+            font-family: monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background-color: var(--surface-accent);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        .panel-screen {
+            padding: 2.5rem;
+            background: radial-gradient(circle at center, #0f0f13 0%, #030305 100%);
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Live Match Countdown & Timeline */
+        .match-timeline {
+            width: 100%;
+            max-width: 550px;
+            margin-bottom: 2rem;
+            display: none;
+        }
+        .match-timeline.active { display: block; }
+        .timeline-meta {
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--cyber-blue);
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background-color: var(--cyber-blue);
+            box-shadow: 0 0 10px var(--cyber-blue);
+            transition: width 0.1s linear;
+        }
+
+        /* Matchup Arena */
+        .matchup-arena {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .vs-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+        }
+        .team-node {
+            width: 140px;
+            text-align: center;
+        }
+        .team-flag {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+        }
+        .team-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .vs-badge {
+            font-size: 0.85rem;
+            background-color: rgba(255,0,85,0.05);
+            border: 1px solid rgba(255,0,85,0.2);
+            color: var(--primary-neon);
+            padding: 0.6rem 1rem;
+            border-radius: 4px;
+        }
+
+        .ticker-box {
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-left: 3px solid var(--primary-neon);
+            padding: 1.25rem;
+            border-radius: 0 6px 6px 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        .ticker-box p {
+            font-size: 0.85rem;
+            font-family: monospace;
+            color: #d4d4d8;
+            line-height: 1.5;
+            width: 100%;
+        }
+
+        /* Penalty Component Layout */
+        .penalty-matrix {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 500px;
+        }
+        .penalty-matrix.active { display: flex; }
+        .shootout-score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary-neon);
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .penalty-grid {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        .penalty-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background-color: rgba(255,255,255,0.05);
+        }
+        .penalty-dot.success { background-color: var(--secondary-neon); box-shadow: 0 0 8px var(--secondary-neon); }
+        .penalty-dot.fail { background-color: var(--primary-neon); box-shadow: 0 0 8px var(--primary-neon); }
+
+        /* Control Bay Actions */
+        .control-bay {
+            background-color: #000;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .control-bay { grid-template-columns: repeat(3, 1fr); }
+        }
+        .tactical-btn {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tactical-btn:hover { border-color: var(--primary-neon); background-color: rgba(255,0,85,0.02); }
+        .tactical-btn.btn-blue:hover { border-color: var(--cyber-blue); background-color: rgba(0,210,255,0.02); }
+        .tactical-btn.btn-green:hover { border-color: var(--secondary-neon); background-color: rgba(0,255,170,0.02); }
+        
+        .tactical-btn .btn-name { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #fff; font-family: 'Orbitron', sans-serif; }
+        .tactical-btn .btn-desc { font-size: 11px; color: var(--text-muted); font-family: monospace; margin-top: 0.4rem; line-height: 1.3; }
+
+        /* Sideboards & Panels */
+        .side-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .side-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .side-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 1.25rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Billboard Lists */
+        .billboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .billboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            background-color: var(--surface-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .item-rank { color: var(--primary-neon); font-weight: bold; margin-right: 0.5rem; }
+        .item-metric { color: var(--secondary-neon); font-weight: bold; }
+
+        /* MOTM Notification Module */
+        .motm-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(90deg, rgba(0,210,255,0.05) 0%, transparent 100%);
+            border: 1px solid rgba(0,210,255,0.15);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        /* Victory Overlay Layout */
+        .victory-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+        }
+        .victory-screen.active { display: flex; }
+        .trophy-glow {
+            font-size: 4.5rem;
+            filter: drop-shadow(0 0 20px rgba(0,255,170,0.3));
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .restart-btn {
+            background-color: var(--text-main);
+            color: #000;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 1.5rem;
+        }
+        .restart-btn:hover { opacity: 0.9; }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        .pulse-fast { animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        footer {
+            background-color: #000;
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            font-family: monospace;
+            letter-spacing: 0.15em;
+            color: #4a4a52;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <span style="font-size: 1.5rem;">⚡</span>
+            <span class="heading-cyber logo-text">TACTICAL_LAB // 2026</span>
+        </div>
+        <nav>
+            <a href="#simulator" class="active">STRATEGY_ENGINE v2.0</a>
+        </nav>
+        <div class="status-badge">
+            Matrix Status: <span style="color: var(--secondary-neon);" class="pulse-fast">Online</span>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        
+        <section class="simulator-core">
+            <div class="game-panel">
+                
+                <div class="panel-header">
+                    <div class="panel-status">
+                        <span class="led-dot"></span>
+                        <span class="heading-cyber" style="font-size: 0.75rem; letter-spacing: 0.1em;">SIMULATION ENGINE LEVEL v2026</span>
+                    </div>
+                    <div id="game-stage" class="stage-badge">STAGE: QUARTER-FINALS</div>
+                </div>
+
+                <div class="panel-screen">
+                    
+                    <div id="timeline-module" class="match-timeline">
+                        <div class="timeline-meta">
+                            <span>MATCH SIMULATION MATRIX IN PROGRESS...</span>
+                            <span id="match-clock" class="heading-cyber">00'</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="match-progress" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div id="matchup-screen" class="matchup-arena">
+                        <div class="vs-container">
+                            <div class="team-node">
+                                <div id="team-a-emoji" class="team-flag">🇺🇸</div>
+                                <div id="team-a-name" class="heading-cyber team-label">USA</div>
+                            </div>
+                            
+                            <div><span class="heading-cyber vs-badge">VS</span></div>
+
+                            <div class="team-node">
+                                <div id="team-b-emoji" class="team-flag">🇲🇽</div>
+                                <div id="team-b-name" class="heading-cyber team-label">MEXICO</div>
+                            </div>
+                        </div>
+
+                        <div class="ticker-box">
+                            <p id="live-ticker">Deploy an operational tactical layout array underneath to initiate tracking calculations.</p>
+                        </div>
+                    </div>
+
+                    <div id="penalty-module" class="penalty-matrix">
+                        <div class="heading-cyber" style="font-size:0.9rem; text-align:center; color: var(--cyber-blue);">SUDDEN DEATH PENALTY MATRIX</div>
+                        <div class="shootout-score">
+                            <span id="pens-score-a">0</span> : <span id="pens-score-b">0</span>
+                        </div>
+                        <div>
+                            <div class="penalty-grid" id="pens-row-a"></div>
+                            <div class="penalty-grid" id="pens-row-b"></div>
+                        </div>
+                        <div class="ticker-box" style="min-height: 60px; border-color: var(--secondary-neon);">
+                            <p id="penalty-ticker" style="color:var(--secondary-neon);"></p>
+                        </div>
+                    </div>
+
+                    <div id="victory-screen" class="victory-screen">
+                        <div class="trophy-glow">🏆</div>
+                        <h3 class="heading-cyber" style="color: var(--secondary-neon); font-size:1.6rem;">WORLD CUP MATRIX DOMINATED</h3>
+                        <p style="color: var(--text-muted); font-family: monospace; font-size:0.85rem; max-width:480px;">Your tactical presets fully dismantled opposing strategic configurations across all operational sectors.</p>
+                        <button onclick="resetGame()" class="restart-btn">Re-initialize Core Matrix</button>
+                    </div>
+
+                </div>
+
+                <div id="control-bay" class="control-bay">
+                    <button onclick="initializeTacticalCalculation('tiki-taka')" class="tactical-btn">
+                        <div class="btn-name">📐 Tiki-Taka Layout</div>
+                        <div class="btn-desc">High-frequency positional grid passing system.</div>
+                    </button>
+                    <button onclick="initializeTacticalCalculation('counter')" class="tactical-btn btn-blue">
+                        <div class="btn-name">⚡ Gegenpress Attack</div>
+                        <div class="btn-desc">High-line compression and structural overload.</div>
+                    </button>
+                    <button onclick="initializeTacticalCalculation('park-bus')" class="tactical-btn btn-green">
+                        <div class="btn-name">🧱 Low-Block Screen</div>
+                        <div class="btn-desc">Deep backline preservation to exhaust lanes.</div>
+                    </button>
+                </div>
+                
+            </div>
+        </section>
+
+        <aside class="side-dashboard">
+            
+            <div class="side-card">
+                <h3 class="heading-cyber">👑 GOLDEN BOOT BILLBOARD</h3>
+                <div id="gold-boot-board" class="billboard-list">
+                    </div>
+            </div>
+
+            <div class="side-card">
+                <h3 class="heading-cyber">🕹️ MATCH METRIC OUTCOME</h3>
+                <div id="motm-box">
+                    <p style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted);">Awaiting active matrix outcome data validation feedback...</p>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <footer>
+        PRO_SCOUT CRADLE ENGINE // TECHNICAL SIMULATOR MODULE 2026 // SYSTEM OPERATIONAL ALPHA.
+    </footer>
+
+    <script>
+        // Tournament Architecture Configuration State
+        const tournamentStages = [
+            { stage: "QUARTER-FINALS", playerTeam: { name: "USA", emoji: "🇺🇸" }, opponent: { name: "MEXICO", emoji: "🇲🇽" } },
+            { stage: "SEMI-FINALS", playerTeam: { name: "USA", emoji: "🇺🇸" }, opponent: { name: "BRAZIL", emoji: "🇧🇷" } },
+            { stage: "WORLD CUP FINAL", playerTeam: { name: "USA", emoji: "🇺🇸" }, opponent: { name: "FRANCE", emoji: "🇫🇷" } }
+        ];
+
+        let currentStageIndex = 0;
+        
+        // Golden Boot Persistent Statistics Data Array
+        let goldenBootRegistry = [
+            { name: "C. Pulisic", team: "USA", goals: 4 },
+            { name: "K. Mbappé", team: "FRA", goals: 4 },
+            { name: "Vinícius Jr.", team: "BRA", goals: 3 },
+            { name: "S. Giménez", team: "MEX", goals: 2 },
+            { name: "F. Balogun", team: "USA", goals: 2 }
+        ];
+
+        // Roster of tactical units capable of asserting MOTM accolades
+        const squadPerformers = ["C. Pulisic", "F. Balogun", "W. McKennie", "G. Reyna", "M. Turner"];
+
+        const narrativeEvents = [
+            "⚙️ Establishing positional mainframe vectors...",
+            "🏃 Midfield configuration executing transitional cycle...",
+            "📐 Strategic direct lane pass breaking line threshold...",
+            "🧤 Defensive clean block deflection registers high threat!",
+            "🔊 Arena auditory sub-channels recording full energy capacity."
+        ];
+
+        // Initialize view states on page delivery
+        window.onload = function() {
+            renderBillboard();
+        };
+
+        function renderBillboard() {
+            const board = document.getElementById("gold-boot-board");
+            goldenBootRegistry.sort((a, b) => b.goals - a.goals);
+            board.innerHTML = goldenBootRegistry.map((player, idx) => `
+                <div class="billboard-item">
+                    <div><span class="item-rank">0${idx+1}</span> ${player.name} (${player.team})</div>
+                    <div class="item-metric">${player.goals} G</div>
+                </div>
+            `).join('');
+        }
+
+        function initializeTacticalCalculation(strategy) {
+            const controlBay = document.getElementById("control-bay");
+            const timelineModule = document.getElementById("timeline-module");
+            const ticker = document.getElementById("live-ticker");
+            
+            // Layout locks during parsing routines
+            controlBay.style.pointerEvents = "none";
+            controlBay.style.opacity = "0.3";
+            timelineModule.classList.add("active");
+
+            let minute = 0;
+            const clock = document.getElementById("match-clock");
+            const progressFill = document.getElementById("match-progress");
+
+            const computationLoop = setInterval(() => {
+                minute += 3;
+                clock.innerText = `${minute}'`;
+                progressFill.style.width = `${(minute / 90) * 100}%`;
+
+                if (minute % 18 === 0) {
+                    ticker.innerHTML = narrativeEvents[Math.floor(Math.random() * narrativeEvents.length)];
+                }
+
+                if (minute >= 90) {
+                    clearInterval(computationLoop);
+                    timelineModule.classList.remove("active");
+                    resolveMatrixOutcome(strategy);
+                }
+            }, 70);
+        }
+
+        function resolveMatrixOutcome(strategy) {
+            const match = tournamentStages[currentStageIndex];
+            const baseChance = Math.random();
+            let success = false;
+
+            if (strategy === 'tiki-taka' && baseChance > 0.32) success = true;
+            else if (strategy === 'counter' && baseChance > 0.38) success = true;
+            else if (strategy === 'park-bus' && baseChance > 0.45) success = true;
+
+            // Generate score thresholds
+            let pScore = 0, oScore = 0;
+            if (success) {
+                pScore = Math.floor(Math.random() * 2) + 1;
+                oScore = Math.floor(Math.random() * pScore);
+            } else {
+                oScore = Math.floor(Math.random() * 2) + 1;
+                pScore = Math.floor(Math.random() * oScore);
+            }
+
+            // Force Draw condition array to trigger Penalty Matrix system routines
+            if (Math.random() > 0.65) {
+                pScore = Math.floor(Math.random() * 2);
+                oScore = pScore;
+            }
+
+            const ticker = document.getElementById("live-ticker");
+            ticker.innerHTML = `🏁 GRID CALCULATION END: ${match.playerTeam.name} [${pScore}] - [${oScore}] ${match.opponent.name}`;
+
+            setTimeout(() => {
+                if (pScore === oScore) {
+                    executePenaltyShootoutModule();
+                } else if (pScore > oScore) {
+                    registerMatchAccolades(true, pScore);
+                } else {
+                    handleFailureRoutine();
+                }
+            }, 1500);
+        }
+
+        function executePenaltyShootoutModule() {
+            document.getElementById("matchup-screen").classList.add("hidden");
+            document.getElementById("penalty-module").classList.add("active");
+            
+            let scoreA = 0, scoreB = 0;
+            let rounds = 0;
+            const rowA = document.getElementById("pens-row-a");
+            const rowB = document.getElementById("pens-row-b");
+            const pTicker = document.getElementById("penalty-ticker");
+            
+            rowA.innerHTML = ''; rowB.innerHTML = '';
+            pTicker.innerText = "Initiating sequential sudden-death penalty cycles...";
+
+            const shootoutLoop = setInterval(() => {
+                rounds++;
+                const hitA = Math.random() > 0.3;
+                const hitB = Math.random() > 0.35;
+
+                if (hitA) scoreA++;
+                if (hitB) scoreB++;
+
+                rowA.innerHTML += `<div class="penalty-dot ${hitA ? 'success' : 'fail'}"></div>`;
+                rowB.innerHTML += `<div class="penalty-dot ${hitB ? 'success' : 'fail'}"></div>`;
+
+                document.getElementById("pens-score-a").innerText = scoreA;
+                document.getElementById("pens-score-b").innerText = scoreB;
+                
+                pTicker.innerText = `Cycle ${rounds}: USA ${hitA?'✅':'❌'} | Opponent ${hitB?'✅':'❌'}`;
+
+                // Validate settlement constraints post base minimum rounds
+                if (rounds >= 5 && scoreA !== scoreB) {
+                    clearInterval(shootoutLoop);
+                    setTimeout(() => {
+                        document.getElementById("penalty-module").classList.remove("active");
+                        document.getElementById("matchup-screen").classList.remove("hidden");
+                        
+                        if (scoreA > scoreB) {
+                            registerMatchAccolades(true, 1);
+                        } else {
+                            handleFailureRoutine();
+                        }
+                    }, 2000);
+                }
+            }, 800);
+        }
+
+        function registerMatchAccolades(victory, goalsScored) {
+            const ticker = document.getElementById("live-ticker");
+            
+            // Award goals dynamically inside data array registry
+            if (goalsScored > 0) {
+                goldenBootRegistry[0].goals += goalsScored; // Top player scores
+                if (Math.random() > 0.5) goldenBootRegistry[4].goals += 1;
+                renderBillboard();
+            }
+
+            // Assign Dynamic Man Of The Match designation
+            const MVP = squadPerformers[Math.floor(Math.random() * squadPerformers.length)];
+            document.getElementById("motm-box").innerHTML = `
+                <div class="motm-badge">
+                    <span style="font-size:1.5rem;">🎖️</span>
+                    <div>
+                        <div style="font-size:10px; color:var(--cyber-blue); font-family:monospace;">DATA RECOGNIZED MVP</div>
+                        <div class="heading-cyber" style="font-size:0.9rem; color:#fff;">${MVP}</div>
+                    </div>
+                </div>
+            `;
+
+            ticker.innerHTML = `🟢 <span style="color:var(--secondary-neon);">VICTORY DISCOVERED.</span> Matrix advanced to next structural perimeter.`;
+
+            setTimeout(() => {
+                currentStageIndex++;
+                if (currentStageIndex < tournamentStages.length) {
+                    advanceNextBracket();
+                } else {
+                    triggerGlobalVictory();
+                }
+            }, 2500);
+        }
+
+        function handleFailureRoutine() {
+            const ticker = document.getElementById("live-ticker");
+            const controlBay = document.getElementById("control-bay");
+            
+            ticker.innerHTML = `🔴 <span style="color:var(--primary-neon);">TACTICAL COMPROMISE.</span> Sequence collapsed. Reset current parameters.`;
+            
+            setTimeout(() => {
+                controlBay.style.pointerEvents = "auto";
+                controlBay.style.opacity = "1";
+                ticker.innerHTML = "Re-evaluate baseline tactical variables to initialize alternate launch parameters.";
+            }, 2000);
+        }
+
+        function advanceNextBracket() {
+            const match = tournamentStages[currentStageIndex];
+            document.getElementById("game-stage").innerText = `STAGE: ${match.stage}`;
+            document.getElementById("team-b-name").innerText = match.opponent.name;
+            document.getElementById("team-b-emoji").innerText = match.opponent.emoji;
+            
+            const controlBay = document.getElementById("control-bay");
+            controlBay.style.pointerEvents = "auto";
+            controlBay.style.opacity = "1";
+            document.getElementById("live-ticker").innerHTML = `Target lock adjusted to ${match.stage}. Select tactical array path.`;
+        }
+
+        function triggerGlobalVictory() {
+            document.getElementById("matchup-screen").classList.add("hidden");
+            document.getElementById("control-bay").classList.add("hidden");
+            document.getElementById("game-stage").innerText = "SIMULATION TERMINATED";
+            document.getElementById("victory-screen").classList.add("active");
+        }
+
+        function resetGame() {
+            currentStageIndex = 0;
+            goldenBootRegistry = [
+                { name: "C. Pulisic", team: "USA", goals: 4 },
+                { name: "K. Mbappé", team: "FRA", goals: 4 },
+                { name: "Vinícius Jr.", team: "BRA", goals: 3 },
+                { name: "S. Giménez", team: "MEX", goals: 2 },
+                { name: "F. Balogun", team: "USA", goals: 2 }
+            ];
+            renderBillboard();
+            document.getElementById("motm-box").innerHTML = `<p style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted);">Awaiting active matrix outcome data validation feedback...</p>`;
+            
+            document.getElementById("matchup-screen").classList.remove("hidden");
+            document.getElementById("control-bay").classList.remove("hidden");
+            document.getElementById("victory-screen").classList.remove("active");
+            
+            advanceNextBracket();
+        }
+    </script>
+</body>
+</html>
